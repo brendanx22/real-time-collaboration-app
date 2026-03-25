@@ -73,10 +73,10 @@ A real-time collaborative document editing application built with Node.js, WebSo
 
 6. **Run the application**
    ```bash
-   # Development mode (runs both server and client)
-   npm run dev
+   # Demo mode (no database required)
+   node server/index-simple.js
    
-   # Or run separately:
+   # Or with database (requires setup)
    npm run server:dev  # Backend server
    npm run client:dev  # Frontend development server
    ```
@@ -84,14 +84,17 @@ A real-time collaborative document editing application built with Node.js, WebSo
 ## Usage
 
 1. Open your browser and navigate to `http://localhost:3000`
-2. Enter your name and a room ID
-3. Click "Join Room" to start collaborating
+2. Register a new account or login
+3. Enter a room ID and click "Join Room"
 4. Multiple users can join the same room ID to collaborate in real-time
 
 ## API Endpoints
 
 ### REST API
 - `GET /api/health` - Health check endpoint
+- `POST /api/auth/register` - Register new user
+- `POST /api/auth/login` - User login
+- `GET /api/auth/me` - Get current user info
 - `GET /api/rooms` - Get all rooms
 - `POST /api/rooms` - Create a new room
 
@@ -124,20 +127,28 @@ A real-time collaborative document editing application built with Node.js, WebSo
 ```
 real-time-collaboration-app/
 ├── server/                 # Backend server code
-│   ├── index.js           # Main server file
+│   ├── index.js           # Main server file (production)
+│   ├── index-simple.js    # Demo server file (no database)
+│   ├── auth.js            # Authentication utilities
 │   └── database.js        # Database configuration and initialization
 ├── client/                # React frontend
 │   ├── src/
 │   │   ├── App.js         # Main React component
-│   │   └── App.css        # Styling
+│   │   ├── App.css        # Main styling
+│   │   └── components/    # React components
+│   │       ├── Auth.js    # Authentication component
+│   │       └── Auth.css   # Auth component styling
 │   └── package.json       # Frontend dependencies
 ├── package.json           # Root package.json and scripts
-└── README.md             # This file
+├── .env.example           # Environment variables template
+├── .gitignore             # Git ignore patterns
+├── DEPLOYMENT.md          # Deployment instructions
+└── README.md              # This file
 ```
 
 ### Scripts
 - `npm start` - Start production server
-- `npm run dev` - Run both frontend and backend in development
+- `npm run install:all` - Install all dependencies (root and client)
 - `npm run server:dev` - Run backend only in development
 - `npm run client:dev` - Run frontend only in development
 - `npm run build` - Build frontend for production
